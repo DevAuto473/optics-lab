@@ -291,7 +291,7 @@ html,body,#esc{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!imp
 #e-cnd{position:absolute;z-index:26;right:14px;top:50%;translate:0 -50%;height:min(270px,42vh);aspect-ratio:168/600;pointer-events:none}#e-cnd[hidden],#e-gun[hidden]{display:none}
 #e-cnd .c{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s;filter:drop-shadow(0 2px 4px #000a)}#e-cnd .c.on{opacity:1}
 #e-cnd::before{content:"";position:absolute;inset:-22% -70%;background:radial-gradient(closest-side,#ffb54a4d,#ff8a2018 60%,#0000);opacity:1;transition:opacity .5s}
-#e-cnd .f{position:absolute;left:51%;width:32%;translate:-50% -88%;transform-origin:50% 95%;transition:top 1s ease-in,opacity .4s;filter:drop-shadow(0 0 7px #ffab3a);animation:flick .34s ease-in-out infinite alternate}@keyframes flick{0%{transform:scale(1,.96) rotate(-2deg)}60%{transform:scale(.95,1.06) rotate(1.5deg)}100%{transform:scale(1.03,1) rotate(2.5deg)}}
+#e-cnd .f{position:absolute;left:35%;width:32%;height:18.67%;transform-origin:50% 95%;transition:bottom 1s ease-in,opacity .4s;filter:drop-shadow(0 0 7px #ffab3a);animation:flick .34s ease-in-out infinite alternate}@keyframes flick{0%{transform:scale(1,.96) rotate(-2deg)}60%{transform:scale(.95,1.06) rotate(1.5deg)}100%{transform:scale(1.03,1) rotate(2.5deg)}}
 #e-cnd.low .f{animation-duration:.13s}#e-cnd.out .f,#e-cnd.out::before{opacity:0}
 #e-cnd.hurt{animation:hurt .7s}@keyframes hurt{0%,100%{transform:none;filter:none}15%,45%{transform:translateX(-5px);filter:brightness(1.9)}30%,60%{transform:translateX(5px);filter:brightness(.6)}}
 #e-cnd.ptd::after,#e-gun.ptd::after{content:"";position:absolute;inset:-9px -5px;border:3px solid #ffeaa6;border-radius:14px;box-shadow:0 0 14px 4px #ffd66e,0 0 40px 12px #ffb02e88;animation:glow2 .8s ease-in-out infinite alternate;pointer-events:none}
@@ -557,7 +557,7 @@ const look=(x,near=0)=>{cam=[x,near];lay()};
 function stand(){const s=ST[cl(lv,0,5)];lay();mon.style.height=s[2]*100+'%';mon.style.setProperty('--b',s[3]);mon.classList.toggle('near',lv>=4);mbName()}
 // ---------- شمعة العمر: أربع ذوبات، ثم تنطفئ. والبندقية على كل طاولة ----------
 const cd=$('#e-cnd'),gun=$('#e-gun'),FT=[80.3,66.3,48,29.7,11.3];let life=4,told=false;
-function cand(hurt){const im=$$('.c',cd);im.forEach((e,i)=>e.classList.toggle('on',i===life));$('.f',cd).style.top=FT[life]+'%';cd.classList.toggle('out',life<=0);cd.classList.toggle('low',life===1);cd.setAttribute('aria-label',life>0?'شمعة حياتك: بقي '+['','محاولة واحدة','محاولتان','ثلاث محاولات','أربع محاولات'][life]:'انطفأت شمعتك');if(hurt){cd.classList.remove('hurt');void cd.offsetWidth;cd.classList.add('hurt')}}
+function cand(hurt){const im=$$('.c',cd);im.forEach((e,i)=>e.classList.toggle('on',i===life));$('.f',cd).style.bottom=(100-FT[life]-2.24)+'%';cd.classList.toggle('out',life<=0);cd.classList.toggle('low',life===1);cd.setAttribute('aria-label',life>0?'شمعة حياتك: بقي '+['','محاولة واحدة','محاولتان','ثلاث محاولات','أربع محاولات'][life]:'انطفأت شمعتك');if(hurt){cd.classList.remove('hurt');void cd.offsetWidth;cd.classList.add('hurt')}}
 const relight=()=>{life=4;cand()};
 const lose=()=>{life=Math.max(0,life-1);cand(1);return life<=0};
 const point=n=>{const e=n===36?cd:n===35?gun:null;$$('.ptd',el).forEach(q=>q.classList.remove('ptd'));if(e){e.classList.add('ptd');setTimeout(()=>e.classList.remove('ptd'),VO[n][1]*1000)}};
