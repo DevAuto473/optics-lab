@@ -8,7 +8,7 @@
 <meta property="og:title" content="مختبر العدسات والمرايا">
 <meta property="og:description" content="جرّب العدسات والمرايا، ثم اهرب من غرفة العالم.">
 <link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png"><script>(()=>{const v='effa84417d';fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():v).then(async t=>{t=t.trim();if(!/^[0-9a-f]{10}$/.test(t)||t===v)return;try{if(sessionStorage.getItem('ver')===t)return;sessionStorage.setItem('ver',t)}catch{return}await fetch(location.pathname,{cache:'reload'});if(!location.hash)location.reload()}).catch(()=>{})})()</script>
+<link rel="apple-touch-icon" href="icon.png"><script>(()=>{const v='dfc7eba6d7';fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():v).then(async t=>{t=t.trim();if(!/^[0-9a-f]{10}$/.test(t)||t===v)return;try{if(sessionStorage.getItem('ver')===t)return;sessionStorage.setItem('ver',t)}catch{return}await fetch(location.pathname,{cache:'reload'});if(!location.hash)location.reload()}).catch(()=>{})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
@@ -464,7 +464,7 @@ const Snd=(()=>{let ac=null,on=true;try{on=localStorage.getItem('wood-sound')!==
   document.addEventListener('visibilitychange',()=>{if(med&&document.hidden)med.pause()});
   const wake=()=>{if(!on)return null;if(dirty){dirty=false;drop()}try{if(!ac||ac.state==='closed'){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}ac=new A();for(const n in buf)delete buf[n];const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,44100);s.connect(ac.destination);s.start()}if(ac.state!=='running')return ac.resume()}catch{}return null};
   for(const e of['touchend','pointerup','click','keydown'])addEventListener(e,()=>{wake();heal();mplay()},{capture:true,passive:true});
-  const mu=document.createElement('audio');mu.loop=true;mu.preload='auto';mu.setAttribute('playsinline','');mu.setAttribute('x-webkit-airplay','deny');mu.volume=.5;const mvol=mu.volume===.5,MV=[0,1,.36,.17],murl={};let ml=0,mcur=0,mr=0;
+  const mu=document.createElement('audio');mu.loop=true;mu.preload='auto';mu.setAttribute('playsinline','');mu.setAttribute('x-webkit-airplay','deny');mu.volume=.5;const mvol=mu.volume===.5,MV=[0,1,.36,.1],murl={};let ml=0,mcur=0,mr=0;
   const mget=k=>murl[k]||(murl[k]=fetch('snd/music'+k+'.mp3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(()=>'snd/music'+k+'.mp3'));
   let mon=true;try{mon=localStorage.getItem('wood-music')!=='off'}catch{}
   const mplay=()=>{if(on&&mon&&ml&&!document.hidden&&mu.src&&mu.paused){const p=mu.play();if(p)p.catch(()=>{})}};
