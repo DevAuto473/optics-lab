@@ -8,7 +8,7 @@
 <meta property="og:title" content="مختبر العدسات والمرايا">
 <meta property="og:description" content="جرّب العدسات والمرايا، ثم اهرب من غرفة العالم.">
 <link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png"><script>(()=>{const v='0176df5e1b';fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():v).then(async t=>{t=t.trim();if(!/^[0-9a-f]{10}$/.test(t)||t===v)return;try{if(sessionStorage.getItem('ver')===t)return;sessionStorage.setItem('ver',t)}catch{return}await fetch(location.pathname,{cache:'reload'});if(!location.hash)location.reload()}).catch(()=>{})})()</script>
+<link rel="apple-touch-icon" href="icon.png"><script>(()=>{const v='1268487de9';fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():v).then(async t=>{t=t.trim();if(!/^[0-9a-f]{10}$/.test(t)||t===v)return;try{if(sessionStorage.getItem('ver')===t)return;sessionStorage.setItem('ver',t)}catch{return}await fetch(location.pathname,{cache:'reload'});if(!location.hash)location.reload()}).catch(()=>{})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
@@ -347,7 +347,7 @@ body>.mus{position:fixed;z-index:20;left:max(10px,env(safe-area-inset-left));bot
 .pic .nl{position:absolute;inset:auto;left:50%;bottom:calc(100% - 4px);width:46%;height:calc(var(--cd) + 4px);margin-left:-23%;display:block;overflow:visible;pointer-events:none;z-index:0}
 .hang{row-gap:52px}@media(max-width:1000px){.pic{--cd:20px}.hang{row-gap:36px;padding-top:34px}}
 #hall.zoom{will-change:transform;pointer-events:none;box-shadow:0 0 0 60vmax #5b1722}
-#wp{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;opacity:0;display:none;touch-action:auto;cursor:default}
+#wp,.wpx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;opacity:0;display:none;touch-action:auto;cursor:default}
 </style>
 <section id="esc" hidden aria-label="اختبرني: غرفة الهروب">
 <div class="world"><img class="bg" alt=""><div class="port"><img alt=""></div><div class="exit"></div><div class="mon idle"><img class="sh" alt=""><img class="bd" alt="العالم يراقبك"><div class="hd"><img class="bd h" alt=""><img class="ey" alt=""></div></div><div class="sun"></div><img class="hum" alt="العالم وقد عاد إنسانًا"><img class="fg" alt=""><div class="tdk"></div></div>
@@ -866,7 +866,7 @@ function put(k){const q=ROOM[k],x=k==='escape';S.room=q||x?k:'';$('#hall').hidde
     $$('.law').forEach(b=>b.onclick=()=>{const l=LAWS[b.dataset.l];$('img',big).src=l[0]+'.jpg';$('img',big).alt=l[1];$('span',big).textContent=l[1];big.showModal()});up()}
   scrollTo(0,0)}
 const wait=ms=>new Promise(f=>setTimeout(f,ms));
-async function go(k){if(busy)return;busy=1;const from=S.room;for(const u of innerWidth>=1000?['room-wide.jpg','drawers-w.webp']:['room-tall.jpg','drawers-t.webp'])new Image().src=u;try{if(calm.matches)put(k);else{let did=0;const mid=()=>{if(!did){did=1;put(k)}};try{await WARP.run(ROOM[k]||k==='escape'?k:'',mid)}catch(e){console.warn(e);const w=$('#wp');if(w)w.style.display='none';$('#hall').classList.remove('zoom');$('#hall').getAnimations().forEach(a=>a.cancel());document.documentElement.style.overflow=''}mid()}
+async function go(k){if(busy)return;busy=1;const from=S.room;for(const u of innerWidth>=1000?['room-wide.jpg','drawers-w.webp']:['room-tall.jpg','drawers-t.webp'])new Image().src=u;try{{let did=0;const mid=()=>{if(!did){did=1;put(k)}};try{await WARP.run(ROOM[k]||k==='escape'?k:'',mid)}catch(e){console.warn(e);$$('.wpx').forEach(w=>w.style.display='none');$('#hall').classList.remove('zoom');$('#hall').getAnimations().forEach(a=>a.cancel());document.documentElement.style.overflow=''}mid()}
   (S.room==='escape'?$('#e-dlg button'):S.room?$('#name'):$(`[data-go="${from}"]`)||$('.pic')).focus({preventScroll:true})}finally{busy=0;door.className='';const h=location.hash.slice(1);if((known(h)?h:'')!==S.room)go(h)}}
 const cl2=(v,a,b)=>Math.min(b,Math.max(a,v));
 // ---------- اللوحة بندول: كل مرور يدفعها من جهة دخول المؤشر ----------
@@ -881,8 +881,8 @@ $$('.pic').forEach((b,n)=>{b.insertAdjacentHTML('beforeend','<svg class="nl" vie
   b.addEventListener('pointerleave',()=>{if(over){over=0;push(v>=0?6:-6)}});
   b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')push(38)})});
 // ---------- من عالم إلى عالم: اقتراب، ثم دوامة تنفتح من وسطها الغرفة ----------
-const WARP=(()=>{const c=document.createElement('canvas');c.id='wp';c.setAttribute('aria-hidden','true');document.body.append(c);let gl,pr,U={},tx=[],bad=false;const ims={};
-  const pic=u=>ims[u]||(ims[u]=new Promise(f=>{const i=new Image();i.onload=()=>f(i);i.onerror=()=>f(null);i.src=u;setTimeout(()=>f(i.complete&&i.naturalWidth?i:null),6000)}));
+const WARP=(()=>{const c2=document.createElement('canvas');c2.className='wpx';c2.setAttribute('aria-hidden','true');document.body.append(c2);const c=document.createElement('canvas');c.id='wp';c.className='wpx';c.setAttribute('aria-hidden','true');document.body.append(c);let gl,pr,U={},tx=[],bad=false;const ims={};
+  const pic=u=>ims[u]||(ims[u]=(async()=>{let o=u;if(!u.startsWith('data:'))try{const q=await fetch(u);if(q.ok)o=URL.createObjectURL(await q.blob())}catch{}return new Promise(f=>{const i=new Image();i.onload=()=>f(i);i.onerror=()=>{if(i.src!==u&&o!==u){o=u;i.src=u}else f(null)};i.src=o;setTimeout(()=>f(i.complete&&i.naturalWidth?i:null),6000)})})());
   const FS=`precision highp float;varying vec2 v;uniform sampler2D A,B;uniform float asp,ta,tb,za,zb,R,t,bl,hot;uniform vec3 gc;
   vec2 rot(vec2 p,float a){float s=sin(a),c=cos(a);return vec2(c*p.x-s*p.y,s*p.x+c*p.y);}
   vec2 mir(vec2 u){return abs(mod(u+1.,2.)-1.);}
@@ -914,28 +914,33 @@ const WARP=(()=>{const c=document.createElement('canvas');c.id='wp';c.setAttribu
     else if(z){await wall(g,W,H,z.s);await art(g,z.k,(W-z.w)/2,(H-z.h)/2,z.w,z.h,z.b)}
     else{await wall(g,W,H);for(const b of $$('.pic')){const r=b.getBoundingClientRect();if(r.bottom>0&&r.top<H)await art(g,b.dataset.go,r.left,r.top,r.width,r.height,b)}const m=$('.plate').getBoundingClientRect(),i=await pic('plate.webp');if(i)g.drawImage(i,m.left,m.top,m.width,m.height)}
     return q}
+  const flat=(P,kc,ta,tb,za,zb,R,bl,hot,t)=>{const g=c2.getContext('2d'),W=c2.width,H=c2.height,M=Math.hypot(W,H)/2,N=44,tau=6.2832;g.setTransform(1,0,0,1,0,0);
+    const lay=(q,tw,z,lim)=>{for(let i=N;i>0;i--){const a=i/N*M*1.02;if(a>lim+M/N)continue;const rr=a/H,an=tw*(Math.exp(-rr*2.1)+.18);g.save();g.translate(W/2,H/2);g.beginPath();g.arc(0,0,Math.min(a,lim),0,tau);g.clip();g.rotate(an);const c0=Math.max(z,1.02*(Math.abs(Math.sin(an))>.02?Math.hypot(W,H)/Math.min(W,H)*Math.min(1,Math.abs(Math.sin(an))*3)*(rr>.45?1:.0):0));g.scale(c0,c0);g.drawImage(q,-W/2,-H/2,W,H);g.restore()}};
+    g.drawImage(P[0],0,0,W,H);lay(P[0],ta,za,M*1.1);if(hot){g.fillStyle=`rgba(0,0,0,${.35*hot})`;g.fillRect(0,0,W,H)}const o=Math.max(0,R)*H;if(o>0)lay(P[1],tb,Math.max(zb,.5),o);
+    if(hot&&R>-.4){g.save();g.globalCompositeOperation='lighter';g.translate(W/2,H/2);const e=Math.max(6,o),rg=g.createRadialGradient(0,0,Math.max(0,e-.13*H),0,0,e+.13*H);const cl_=a=>`rgba(${kc},${a*hot})`;rg.addColorStop(0,cl_(0));rg.addColorStop(.47,cl_(.75));rg.addColorStop(.5,`rgba(255,240,205,${hot})`);rg.addColorStop(.53,cl_(.75));rg.addColorStop(1,cl_(0));g.fillStyle=rg;g.beginPath();g.arc(0,0,e+.13*H,0,tau);g.fill();
+      g.strokeStyle=cl_(.8);g.lineWidth=H/330;for(let i=0;i<34;i++){const a=i*2.399+t*1.6,d=((i*.137+t*.9)%1)*M;g.beginPath();g.moveTo(Math.cos(a)*d,Math.sin(a)*d);g.lineTo(Math.cos(a-.05)*(d+H*.07),Math.sin(a-.05)*(d+H*.07));g.stroke()}g.restore()}};
   const fr=()=>new Promise(requestAnimationFrame),io=t=>t*t*(3-2*t);
   return{warm(k){init();['frame.webp','damask-real.jpg','pic-green.jpg','esc-calm.webp',...(k==='escape'?['esc-room.jpg']:k?[innerWidth>=1000?'room-wide.jpg':'room-tall.jpg','walnut-dark.jpg']:[])].forEach(pic)},
-  async run(k,mid){const from=S.room;init();if(bad||!gl){mid();return}
+  async run(k,mid){const from=S.room;init();const still=calm.matches;let two=bad||!gl;const P=[];
     const b=!from&&$(`.pic[data-go="${k}"]`),hall=$('#hall'),ov=document.documentElement.style.overflow;let A,an;Snd.play('warp');
-    if(b){const r=b.getBoundingClientRect(),h=hall.getBoundingClientRect(),W=innerWidth,H=innerHeight,s=Math.max(W/(r.width*.72),H/(r.height*.78)),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    if(b&&!still){const r=b.getBoundingClientRect(),h=hall.getBoundingClientRect(),W=innerWidth,H=innerHeight,s=Math.max(W/(r.width*.72),H/(r.height*.78)),cx=r.left+r.width/2,cy=r.top+r.height/2;
       const pA=shot('',{k,s,w:r.width*s,h:r.height*s,b});document.documentElement.style.overflow='hidden';hall.classList.add('zoom');hall.style.transformOrigin=`${cx-h.left}px ${cy-h.top}px`;
       an=hall.animate([{transform:'none'},{transform:`translate(${(W/2-cx)*.55}px,${(H/2-cy)*.55}px) scale(${1+(s-1)*.22}) rotate(-1.5deg)`,offset:.55},{transform:`translate(${W/2-cx}px,${H/2-cy}px) scale(${s}) rotate(0deg)`}],{duration:950,easing:'cubic-bezier(.45,0,.75,.65)',fill:'forwards'});
       A=await pA;await an.finished.catch(()=>{})}
     else A=await shot(from);
-    if(!gl){an&&an.cancel();hall.classList.remove('zoom');document.documentElement.style.overflow=ov;mid();return}
-    c.width=A.width;c.height=A.height;gl.viewport(0,0,c.width,c.height);up_(0,A);up_(1,A);c.style.transition='none';c.style.display='block';c.style.opacity=1;
-    gl.uniform1f(U.asp,A.width/A.height);gl.uniform3f(U.gc,...(k==='escape'?[1,.16,.06]:[1,.62,.2]));
-    const draw=(ta,tb,za,zb,R,bl,hot,t)=>{gl.uniform1f(U.ta,ta);gl.uniform1f(U.tb,tb);gl.uniform1f(U.za,za);gl.uniform1f(U.zb,zb);gl.uniform1f(U.R,R);gl.uniform1f(U.bl,bl);gl.uniform1f(U.hot,hot);gl.uniform1f(U.t,t);gl.drawArrays(gl.TRIANGLES,0,3)};
-    draw(0,0,1,1,-1,0,0,0);await fr();if(an)an.cancel();hall.classList.remove('zoom');hall.style.transformOrigin='';document.documentElement.style.overflow=ov;
+    P[0]=P[1]=A;let e=two?c2:c;
+    e.width=A.width;e.height=A.height;if(!two)try{gl.viewport(0,0,c.width,c.height);up_(0,A);up_(1,A);gl.uniform1f(U.asp,A.width/A.height);gl.uniform3f(U.gc,...(k==='escape'?[1,.16,.06]:[1,.62,.2]))}catch(x){two=true;e=c2;c2.width=A.width;c2.height=A.height}
+    const kc=k==='escape'?'255,55,20':'255,165,60';
+    const draw=(ta,tb,za,zb,R,bl,hot,t)=>{if(still){ta=tb=bl=0;za=zb=1}if(two||!gl){if(!two){two=true;c.style.display='none';e=c2;c2.width=A.width;c2.height=A.height;e.style.cssText='transition:none;display:block;opacity:1'}return flat(P,kc,ta,tb,za,zb,R,bl,hot,t)}gl.uniform1f(U.ta,ta);gl.uniform1f(U.tb,tb);gl.uniform1f(U.za,za);gl.uniform1f(U.zb,zb);gl.uniform1f(U.R,R);gl.uniform1f(U.bl,bl);gl.uniform1f(U.hot,hot);gl.uniform1f(U.t,t);gl.drawArrays(gl.TRIANGLES,0,3)};
+    draw(0,0,1,1,-1,0,0,0);e.style.transition='none';e.style.display='block';e.style.opacity=1;await fr();if(an)an.cancel();hall.classList.remove('zoom');hall.style.transformOrigin='';document.documentElement.style.overflow=ov;
     // ١: تدور الشاشة أسرع فأسرع
     const t0=performance.now();let T=0,ready=null,sw=false,tw=0,u=0;const far=Math.hypot(A.width/A.height,1)/2+.25;
     for(;;){const now=await new Promise(requestAnimationFrame);T=(now-t0)/1000;const a=Math.min(1,T/.75);tw=9*a*a+Math.max(0,T-.75)*14;draw(tw,0,1+a*a*.9,1,-1+.98*a,Math.min(1,a*1.1),a,T);
-      if(!sw&&T>.3){sw=true;mid();(async()=>{await fr();await fr();const B=await shot(k);if(gl)up_(1,B);ready=1})().catch(()=>{ready=1})}
-      if(ready&&T>.75||T>7||!gl)break}
+      if(!sw&&T>.3){sw=true;mid();(async()=>{await fr();await fr();const B=await shot(k);P[1]=B;if(!two&&gl)try{up_(1,B)}catch{two=true;c.style.display='none';e=c2;c2.width=A.width;c2.height=A.height;e.style.cssText='transition:none;display:block;opacity:1'}ready=1})().catch(()=>{ready=1})}
+      if(ready&&T>.75||T>7)break}
     // ٢: ينفتح العالم الجديد من وسط الدوامة ثم يستقر
-    const t1=performance.now(),D=1250;while(gl){const now=await new Promise(requestAnimationFrame);u=Math.min(1,(now-t1)/D);const e=1-Math.pow(1-u,3),T2=T+(now-t1)/1000;draw(tw+(T2-T)*14,-8*Math.pow(1-u,2.2),1.9+u*2,.45+.55*e,-.02+(far+.1)*Math.pow(u,1.35)/.72,Math.pow(1-u,1.2),u<.6?1:1-io((u-.6)/.4),T2);if(u>=1)break}
-    c.style.transition='opacity .22s';c.style.opacity=0;setTimeout(()=>{c.style.display='none'},240)}}})();
+    const t1=performance.now(),D=1250;for(;;){const now=await new Promise(requestAnimationFrame);u=Math.min(1,(now-t1)/D);const e=1-Math.pow(1-u,3),T2=T+(now-t1)/1000;draw(tw+(T2-T)*14,-8*Math.pow(1-u,2.2),1.9+u*2,.45+.55*e,-.02+(far+.1)*Math.pow(u,1.35)/.72,Math.pow(1-u,1.2),u<.6?1:1-io((u-.6)/.4),T2);if(u>=1)break}
+    e.style.transition='opacity .22s';e.style.opacity=0;setTimeout(()=>{c.style.display=c2.style.display='none'},240)}}})();
 $$('.pic').forEach(b=>b.addEventListener('pointerdown',()=>WARP.warm(b.dataset.go)));setTimeout(()=>WARP.warm(''),1800);
 const nav=k=>{if(busy)return;if(location.hash.slice(1)!==k)location.hash=k;else go(k)};
 $$('.pic').forEach(b=>b.onclick=()=>nav(b.dataset.go));$('#back').onclick=()=>nav('gallery');
