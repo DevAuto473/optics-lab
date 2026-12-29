@@ -8,7 +8,7 @@
 <meta property="og:title" content="مختبر العدسات والمرايا">
 <meta property="og:description" content="جرّب العدسات والمرايا، ثم اهرب من غرفة العالم.">
 <link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png"><script>(()=>{const v='412cd22d11';fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():v).then(async t=>{t=t.trim();if(!/^[0-9a-f]{10}$/.test(t)||t===v)return;try{if(sessionStorage.getItem('ver')===t)return;sessionStorage.setItem('ver',t)}catch{return}await fetch(location.pathname,{cache:'reload'});if(!location.hash)location.reload()}).catch(()=>{})})()</script>
+<link rel="apple-touch-icon" href="icon.png"><script>(()=>{const v='dfce5af334';fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():v).then(async t=>{t=t.trim();if(!/^[0-9a-f]{10}$/.test(t)||t===v)return;try{if(sessionStorage.getItem('ver')===t)return;sessionStorage.setItem('ver',t)}catch{return}await fetch(location.pathname,{cache:'reload'});if(!location.hash)location.reload()}).catch(()=>{})})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
@@ -464,7 +464,7 @@ const Snd=(()=>{let ac=null,on=true;try{on=localStorage.getItem('wood-sound')!==
   document.addEventListener('visibilitychange',()=>{if(med&&document.hidden)med.pause()});
   const wake=()=>{if(!on)return null;if(dirty){dirty=false;drop()}try{if(!ac||ac.state==='closed'){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}ac=new A();for(const n in buf)delete buf[n];const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,44100);s.connect(ac.destination);s.start()}if(ac.state!=='running')return ac.resume()}catch{}return null};
   for(const e of['touchend','pointerup','click','keydown'])addEventListener(e,()=>{wake();heal();mplay()},{capture:true,passive:true});
-  const mu=document.createElement('audio');mu.loop=true;mu.preload='auto';mu.setAttribute('playsinline','');mu.setAttribute('x-webkit-airplay','deny');mu.volume=.5;const mvol=mu.volume===.5,MV=[0,1,.36,.157],murl={};let ml=0,mcur=0,mr=0;
+  const mu=document.createElement('audio');mu.loop=true;mu.preload='auto';mu.setAttribute('playsinline','');mu.setAttribute('x-webkit-airplay','deny');mu.volume=.5;const mvol=mu.volume===.5,MV=[0,1,.36,.5],murl={};let ml=0,mcur=0,mr=0;
   const mget=k=>murl[k]||(murl[k]=fetch('snd/music'+k+'.mp3').then(r=>r.ok?r.blob():Promise.reject()).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(()=>'snd/music'+k+'.mp3'));
   let mon=true;try{mon=localStorage.getItem('wood-music')!=='off'}catch{}
   const mplay=()=>{if(on&&mon&&ml&&!document.hidden&&mu.src&&mu.paused){const p=mu.play();if(p)p.catch(()=>{})}};
@@ -838,7 +838,7 @@ async function trap(){if(mode!=='fin')return;const my=++token,ok=()=>my===token,
   await line(29);if(!ok())return;
   await line(30);if(!ok())return;
   look(.5);Snd.play('door');$('.exit',el).classList.add('on');await line(31);if(!ok())return;tale('');
-  dialog('هربت','<p>انفتح الباب، وعاد العالم إنسانًا. أما الذي كان يطاردك فصار لوحة على الجدار.</p>',[['العب من جديد',()=>{try{localStorage.removeItem('esc-room')}catch{}Snd.loop('rumble',.5);start(0)}],['عودة إلى المعرض',()=>nav('gallery')]])}
+  dialog('هربت','<p>انفتح الباب، وعاد العالم إنسانًا. أما الذي كان يطاردك فصار لوحة على الجدار.</p>',[['العب من جديد',()=>{try{localStorage.removeItem('esc-room')}catch{}Snd.loop('rumble',.28);start(0)}],['عودة إلى المعرض',()=>nav('gallery')]])}
 // ---------- الدخول والخروج ----------
 function dialog(h,b,bt){dlg.innerHTML=`<div class="plq"><h2>${h}</h2>${b}<div class="row">${bt.map((q,i)=>`<button class="wood" data-i="${i}">${q[0]}</button>`).join('')}</div></div>`;dlg.hidden=false;$$('button',dlg).forEach(x=>x.onclick=()=>{dlg.hidden=true;bt[x.dataset.i][1]()});$('button',dlg).focus({preventScroll:true})}
 function open(i){err=0;mode='puz';KEYS.forEach(k=>hs[k].classList.remove('now'));Snd.play(['drawer','put','page','switch','ting','page','put','ting','put','creak1','ting'][INFO_[rm].p+i]);PZ[INFO_[rm].p+i]()}
@@ -849,7 +849,7 @@ function lost(){const b=hs[KEYS[n]];if(!b)return;const q=b.getBoundingClientRect
 new ResizeObserver(()=>{if(mode!=='off'&&mode!=='win')lay()}).observe(say);new ResizeObserver(()=>{if(!bd.hidden&&live()){lay();if(mc.hidden)arm()}}).observe(bd);
 say.onclick=()=>{if(mode==='room'){Snd.play('tap');look(...home());tell()}};
 for(const e of[el,cu])e.addEventListener('scroll',()=>{e.scrollLeft=e.scrollTop=0});$('#e-out').onclick=()=>nav('gallery');new ResizeObserver(()=>{if(mode==='off'||mode==='win')return;lay();if(pz)pz.draw()}).observe(el);
-return{enter(){el.hidden=false;document.documentElement.style.overflow='hidden';if(!loadedArt){loadedArt=true;$('.sh',el).src='esc-shade.webp';$('.bd',el).src=$('.bd.h',el).src='esc-mon.webp';$('.port img',el).src='esc-calm.webp';$('.ey',el).src='esc-eyeglow.webp';Snd.load(['chew0','chew1','bone0','bone1','bone5','squelch','gulp','breath','laugh','laugh2','scream','heart','step1','step2','step3','step4','step5','whisper','shriek','rumble']).then(()=>mode!=='off'&&Snd.loop('rumble',.5))}else Snd.loop('rumble',.5);
+return{enter(){el.hidden=false;document.documentElement.style.overflow='hidden';if(!loadedArt){loadedArt=true;$('.sh',el).src='esc-shade.webp';$('.bd',el).src=$('.bd.h',el).src='esc-mon.webp';$('.port img',el).src='esc-calm.webp';$('.ey',el).src='esc-eyeglow.webp';Snd.load(['chew0','chew1','bone0','bone1','bone5','squelch','gulp','breath','laugh','laugh2','scream','heart','step1','step2','step3','step4','step5','whisper','shriek','rumble']).then(()=>mode!=='off'&&Snd.loop('rumble',.28))}else Snd.loop('rumble',.28);
   let sv=0;try{sv=cl(+localStorage.getItem('esc-room')||0,0,2)}catch{}
   start();mode='intro';say.hidden=true;KEYS.forEach(k=>hs[k].classList.remove('now'));look(.5);clearInterval(tick);tick=setInterval(second,1000);
   const go_=q=>()=>{Snd.play('laugh',1,.5);if(q){start(q);say.hidden=true;intro()}else gate([32,1,33,2,3,36],enter_)};
